@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Devlin Yachts Growth</title>
+<style>html,body{margin:0}img{max-width:100%}
+  :root{
+    --bg:#f4f8fc; --surface:#ffffff; --panel:#eaf2fb; --line:#d7e4f2;
+    --fg:#0c1b2e; --muted:#5b6f88; --soft:#8498b0;
+    --navy:#0f3b66; --blue:#1f6fe0; --blue-d:#0d4aa0; --blue-l:#e6f0fd; --sky:#5aa8f0;
+    --gold:#c79a4b; --good:#1f9d74; --good-l:#e3f6ee; --warn:#c9820f; --warn-l:#fbf0db; --bad:#d6463f; --bad-l:#fbe6e4;
+    --grad:linear-gradient(135deg,#0f3b66,#1f6fe0 60%,#5aa8f0); color-scheme:light;}
+  *{box-sizing:border-box}
+  body{background:var(--bg);color:var(--fg);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,.eyebrow{font-family:"Space Grotesk",Inter,system-ui,sans-serif}
+  h1,h2,h3{text-wrap:balance;line-height:1.12;margin:0}
+  p{margin:0}
+  .wrap{max-width:960px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+  .band{padding-block:clamp(44px,7vw,80px)}
+  .eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--blue);font-weight:700}
+  .muted{color:var(--muted)}
+  .lead{font-size:clamp(17px,2.2vw,20px)}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 14px 34px -28px rgba(15,60,130,.45)}
+  .grid{display:grid;gap:16px}.two{grid-template-columns:1fr 1fr}
+  .tag{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:var(--surface)}
+  .divider{height:1px;background:var(--line)}.num{font-variant-numeric:tabular-nums}
+  h2.sec{font-size:clamp(26px,4.4vw,40px);font-weight:600;letter-spacing:-.01em;margin-top:10px}
+  .hero{background:var(--grad);color:#fff;border-bottom:1px solid var(--line)}
+  .hero .wrap{padding-block:clamp(54px,10vw,96px)}
+  .hero .eyebrow{color:rgba(255,255,255,.85)}
+  .hero h1{font-size:clamp(34px,6.2vw,62px);font-weight:600;letter-spacing:-.02em;margin-top:16px;color:#fff}
+  .hero .sub{margin-top:20px;max-width:60ch;color:rgba(255,255,255,.92)}
+  .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+  .hero .tag{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.28);color:#fff}
+  .accounts{grid-template-columns:1fr 1fr}
+  .acct{display:flex;gap:14px;align-items:center}
+  .av{flex:none;width:64px;height:64px;border-radius:50%;background:var(--grad);display:grid;place-items:center;color:#fff;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:20px;box-shadow:0 0 0 2px var(--blue)}
+  .hn{font-weight:700;font-size:16px;font-family:"Space Grotesk",sans-serif;display:flex;align-items:center;gap:6px}
+  .vf{color:var(--blue);font-size:14px}
+  .acct .s{display:flex;gap:14px;margin-top:4px}
+  .acct .s b{font-family:"Space Grotesk",sans-serif;font-size:16px}
+  .acct .s span{color:var(--muted);font-size:11px;display:block}
+  .vision{grid-template-columns:1fr auto 1fr;align-items:stretch;gap:14px}
+  .vcard{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
+  .vcard.now{border-style:dashed}.vcard.goal{background:var(--blue-l);border-color:var(--blue)}
+  .vcard h4{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 12px;font-family:"Space Grotesk",sans-serif}
+  .vcard.goal h4{color:var(--blue-d)}
+  .vrow{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-top:1px solid var(--line)}
+  .vrow:first-of-type{border-top:0}
+  .vrow .vk{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:17px}
+  .vgoal .vk{color:var(--blue-d)}.vrow .vl{color:var(--muted);font-size:13px}
+  .varrow{display:grid;place-items:center;color:var(--blue);font-size:26px;font-weight:700}
+  .scorecard{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .stat .k{font-size:clamp(22px,4vw,30px);font-weight:600;font-family:"Space Grotesk",sans-serif}
+  .stat .l{font-size:12px;color:var(--muted);margin-top:4px}
+  .stat.flag{background:var(--bad-l);border-color:#f1c3c0}.stat.flag .k{color:var(--bad)}
+  .stat.okc{background:var(--good-l);border-color:#bfe6d5}.stat.okc .k{color:var(--good)}
+  .row{display:flex;align-items:flex-start;gap:12px}
+  .dot{flex:none;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-size:12px;font-weight:700;margin-top:2px}
+  .dot.g{background:var(--good-l);color:var(--good)}
+  .gap h3{font-size:16px;margin-bottom:4px}
+  .fix{color:var(--blue-d);font-size:13.5px;margin-top:8px;font-weight:600}
+  .persona .ic{font-size:22px}.persona h3{font-size:16px;margin:8px 0 4px}
+  .road{grid-template-columns:repeat(3,1fr)}
+  .mhead{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:18px;display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+  .mhead span{font-size:12px;color:var(--blue);letter-spacing:.12em;text-transform:uppercase}
+  .checklist{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:9px}
+  .checklist li{position:relative;padding-left:22px;font-size:14px}
+  .checklist li::before{content:"";position:absolute;left:0;top:8px;width:9px;height:9px;border-radius:3px;background:var(--blue)}
+  .targets{grid-template-columns:repeat(3,1fr)}
+  .target .k{font-size:clamp(20px,3.4vw,27px);font-weight:600;font-family:"Space Grotesk",sans-serif;color:var(--blue-d)}
+  .target .l{font-size:13px;color:var(--muted);margin-top:4px}
+  .price{grid-template-columns:repeat(3,1fr)}
+  .plan{display:flex;flex-direction:column}
+  .plan.reco{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue),0 22px 48px -30px var(--blue)}
+  .plan .nm{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .plan .amt{font-family:"Space Grotesk",sans-serif;font-size:34px;font-weight:600;margin:6px 0 2px}
+  .plan .per{font-size:12px;color:var(--muted)}
+  .plan ul{list-style:none;margin:16px 0 18px;padding:0;display:grid;gap:8px;font-size:13.5px}
+  .plan ul li{position:relative;padding-left:20px}.plan ul li::before{content:"✓";position:absolute;left:0;color:var(--good);font-weight:700}
+  .reco-badge{align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.1em;color:#fff;background:var(--blue);border-radius:999px;padding:3px 10px;margin-bottom:8px}
+  .pay{margin-top:auto;display:block;text-align:center;text-decoration:none;font-weight:700;font-size:14px;padding:12px 16px;border-radius:12px;border:1px solid var(--blue);color:var(--blue)}
+  .plan.reco .pay{background:var(--grad);color:#fff;border-color:transparent}
+  .cta{background:var(--grad);color:#fff;border-radius:20px;padding:clamp(24px,4vw,40px)}
+  .cta .eyebrow,.cta .sec{color:#fff}
+  .steps{grid-template-columns:repeat(3,1fr)}
+  .step .n{font-family:"Space Grotesk",sans-serif;font-size:13px;color:#dcebff;font-weight:700;letter-spacing:.1em}
+  .step p{color:rgba(255,255,255,.95)}
+  .contact{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:20px;font-size:14px;color:rgba(255,255,255,.95)}.contact b{color:#fff}
+  .foot{color:var(--muted);font-size:12px;border-top:1px solid var(--line)}
+  @media(max-width:760px){.scorecard{grid-template-columns:repeat(2,1fr)}
+    .two,.road,.targets,.price,.steps,.accounts{grid-template-columns:1fr}
+    .vision{grid-template-columns:1fr}.varrow{transform:rotate(90deg)}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+</head>
+<body>
+
+<section class="hero"><div class="wrap">
+  <div class="eyebrow">Brand & Growth Proposal · November 2026</div>
+  <h1>Turning Captain Liam's authority into the next great yachting brokerage.</h1>
+  <p class="sub lead">A social-media growth &amp; positioning plan to build <b>Devlin Yachts</b> on the credibility
+    of <b>@capt_liam</b> — for owners, charter clients and crew across the UHNW yachting world.</p>
+  <div class="meta">
+    <span class="tag">Prepared for · Liam Devlin</span>
+    <span class="tag">@capt_liam · @devlinyachts</span>
+    <span class="tag">Prepared by · NEXOTIZEMEDIA</span>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap card">
+  <div class="grid accounts">
+    <div class="acct"><div class="av">CL</div><div style="min-width:0">
+      <div class="hn">@capt_liam <span class="vf">✔</span></div>
+      <div class="muted" style="font-size:13px">Luxury Yacht Captain · Leadership &amp; crew</div>
+      <div class="s"><div><b class="num">40.6K</b><span>followers</span></div>
+        <div><b class="num">Verified</b><span>authority</span></div></div></div></div>
+    <div class="acct"><div class="av">DY</div><div style="min-width:0">
+      <div class="hn">@devlinyachts</div>
+      <div class="muted" style="font-size:13px">Luxury yacht consulting &amp; charter advisory</div>
+      <div class="s"><div><b class="num">678</b><span>followers</span></div>
+        <div><b class="num">New</b><span>brokerage brand</span></div></div></div></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap grid" style="gap:22px">
+  <div><div class="eyebrow">The opportunity</div>
+    <h2 class="sec">You already have what money can't buy. Now we build the brand around it.</h2></div>
+  <p class="lead">Most accounts spend years trying to earn what you already have: a verified personal brand, 40.6K
+    followers, and real standing in the room at the Monaco Yacht Show, Palm Beach and the events that matter.
+    Devlin Yachts is the natural next step — but at 678 followers it sits apart from that authority. This plan
+    connects the two, so Captain Liam's credibility feeds a brokerage that can stand beside Burgess, Edmiston,
+    Y.CO and Ocean Independence.</p>
+  <div class="grid vision">
+    <div class="vcard now"><h4>@devlinyachts today</h4>
+      <div class="vrow"><span class="vk num">678</span><span class="vl">Followers</span></div>
+      <div class="vrow"><span class="vk">Separate</span><span class="vl">From the 40.6K audience</span></div>
+      <div class="vrow"><span class="vk">Few</span><span class="vl">Owner / charter enquiries</span></div>
+    </div>
+    <div class="varrow">→</div>
+    <div class="vcard goal vgoal"><h4>90-day vision</h4>
+      <div class="vrow"><span class="vk num">5,000+</span><span class="vl">Targeted followers</span></div>
+      <div class="vrow"><span class="vk">Linked</span><span class="vl">Funnel from @capt_liam</span></div>
+      <div class="vrow"><span class="vk num">15–30</span><span class="vl">Qualified enquiries / month</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" style="background:var(--panel);border-block:1px solid var(--line)"><div class="wrap grid" style="gap:24px">
+  <div><div class="eyebrow">01 · The two-brand engine</div>
+    <h2 class="sec">Captain Liam builds trust. Devlin Yachts converts it.</h2></div>
+  <div class="grid two">
+    <div class="card"><div class="eyebrow" style="color:var(--blue-d)">@capt_liam · the authority</div>
+      <p style="margin-top:8px">Your verified personal brand, leadership voice and presence at MYS, PBIBS and F1 Miami
+        keep you trusted and visible. We amplify this and point it toward Devlin Yachts.</p></div>
+    <div class="card"><div class="eyebrow" style="color:var(--blue-d)">@devlinyachts · the business</div>
+      <p style="margin-top:8px">The brokerage brand where that trust becomes charter advisory, expedition expertise
+        and owner relationships — a credible house, not just a feed.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap grid" style="gap:24px">
+  <div><div class="eyebrow">02 · Instagram Audit</div>
+    <h2 class="sec">Strong captain. Under-built brokerage.</h2></div>
+  <div class="scorecard">
+    <div class="stat okc"><div class="k num">40.6K</div><div class="l">@capt_liam followers</div></div>
+    <div class="stat okc"><div class="k">Verified</div><div class="l">Credibility most lack</div></div>
+    <div class="stat flag"><div class="k num">678</div><div class="l">@devlinyachts followers</div></div>
+    <div class="stat warnc"><div class="k num">4,242</div><div class="l">@capt_liam following (high)</div></div>
+  </div>
+  <div class="grid two">
+    <div class="card"><div class="eyebrow" style="color:var(--good)">Working</div>
+      <div class="grid" style="gap:12px;margin-top:12px">
+        <div class="row"><span class="dot g">✓</span><div><b>Verified authority.</b> A captain's voice on leadership, crew &amp; ocean advocacy — rare and valuable.</div></div>
+        <div class="row"><span class="dot g">✓</span><div><b>Real-world presence.</b> Monaco Yacht Show, Palm Beach, F1 Miami, GSYF — content from rooms buyers respect.</div></div>
+        <div class="row"><span class="dot g">✓</span><div><b>Devlin content direction.</b> Destination guides &amp; Riviera itineraries already signal the brokerage's taste.</div></div>
+      </div></div>
+    <div class="grid" style="gap:14px">
+      <div class="card gap"><h3>1 · The two accounts are disconnected</h3>
+        <p class="muted">40.6K people follow Captain Liam but almost none reach Devlin Yachts.</p>
+        <div class="fix">FIX → A deliberate bridge: pinned posts, Stories, bio funnel &amp; collabs that move the audience across.</div></div>
+      <div class="card gap"><h3>2 · No clear enquiry path</h3>
+        <p class="muted">A charter or owner lead has no obvious next step on either profile.</p>
+        <div class="fix">FIX → DM keyword automation + a tracked link hub (captliam.com) to consult / charter / crew enquiry.</div></div>
+      <div class="card gap"><h3>3 · Following &gt; the brand it should carry</h3>
+        <p class="muted">@capt_liam follows 4,242 — tidying this strengthens authority with UHNW owners &amp; press.</p>
+        <div class="fix">FIX → Safe, gradual clean-up + a verified-brand positioning pass.</div></div>
+      <div class="card gap"><h3>4 · The web presence isn't live</h3>
+        <p class="muted">devlinyachts.com didn't resolve — the funnel has nowhere premium to land.</p>
+        <div class="fix">FIX → A clean brokerage landing page (we build sites &amp; SEO too) tied to the content funnel.</div></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" style="background:var(--panel);border-block:1px solid var(--line)"><div class="wrap grid" style="gap:24px">
+  <div><div class="eyebrow">03 · Who you serve</div>
+    <h2 class="sec">Four audiences, one brokerage.</h2></div>
+  <div class="grid two">
+    <div class="card persona"><div class="ic">🛥️</div><h3>Yacht Owners &amp; UHNW buyers</h3>
+      <p class="muted">Management, charter and sale relationships. Reached via authority content, discreet case stories &amp; event presence.</p></div>
+    <div class="card persona"><div class="ic">🧭</div><h3>Charter Clients</h3>
+      <p class="muted">Destination guides (Riviera, Med, Caribbean) that turn dreamers into charter enquiries.</p></div>
+    <div class="card persona"><div class="ic">⚓</div><h3>Captains &amp; Crew</h3>
+      <p class="muted">Leadership &amp; wellness content — the loyal base that makes Devlin the name crew trust.</p></div>
+    <div class="card persona"><div class="ic">🤝</div><h3>Brokers &amp; Industry</h3>
+      <p class="muted">Partnerships, co-brokerage and press — positioning Devlin beside the established houses.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap grid" style="gap:26px">
+  <div><div class="eyebrow">04 · 90-Day Roadmap</div>
+    <h2 class="sec">Position → Build → Scale.</h2></div>
+  <div class="grid road">
+    <div class="card"><div class="mhead">Position <span>Month 1</span></div>
+      <ul class="checklist">
+        <li>Deep audit of both accounts + content bank</li>
+        <li>Devlin Yachts brand &amp; bio positioning, highlight covers, pinned 3</li>
+        <li>Bridge from @capt_liam: pinned post, Stories, bio funnel</li>
+        <li>Tracked link hub + DM enquiry automation</li>
+        <li>Brokerage landing page live (consult / charter / crew)</li>
+      </ul></div>
+    <div class="card"><div class="mhead">Build <span>Month 2</span></div>
+      <ul class="checklist">
+        <li>3 reels / week across both brands (leadership, captain's life, destinations)</li>
+        <li>Cross-promotion campaign capt_liam → devlinyachts</li>
+        <li>Collabs with yachting media &amp; event accounts</li>
+        <li>Destination-guide series into charter enquiries</li>
+        <li>Following clean-up + authority pass</li>
+      </ul></div>
+    <div class="card"><div class="mhead">Scale <span>Month 3</span></div>
+      <ul class="checklist">
+        <li>Targeted ads to UHNW &amp; charter audiences (spend separate)</li>
+        <li>Owner / broker partnership outreach</li>
+        <li>PR &amp; podcast pitching around Captain Liam's voice</li>
+        <li>Charter &amp; co-brokerage campaign</li>
+        <li>90-day results report + next-quarter brokerage plan</li>
+      </ul></div>
+  </div>
+</div></section>
+
+<section class="band" style="background:var(--panel);border-block:1px solid var(--line)"><div class="wrap grid" style="gap:24px">
+  <div><div class="eyebrow">05 · What success looks like</div>
+    <h2 class="sec">90-day targets.</h2></div>
+  <div class="grid targets">
+    <div class="card target"><div class="k num">678 → 5,000+</div><div class="l">@devlinyachts followers</div></div>
+    <div class="card target"><div class="k">Linked</div><div class="l">Funnel from the 40.6K audience</div></div>
+    <div class="card target"><div class="k num">3×</div><div class="l">Monthly reach across both brands</div></div>
+    <div class="card target"><div class="k num">15–30</div><div class="l">Qualified enquiries / month</div></div>
+    <div class="card target"><div class="k num">5–10</div><div class="l">Owner / broker / media conversations</div></div>
+    <div class="card target"><div class="k">Live</div><div class="l">Brokerage landing page + tracked funnel</div></div>
+  </div>
+  <p class="muted" style="font-size:13px">Targets, not guarantees — they assume 3–4 reels a week, approvals within 48 hours and a modest ad budget in month 3. Monthly report every month.</p>
+</div></section>
+
+<section class="band"><div class="wrap grid" style="gap:26px">
+  <div><div class="eyebrow">06 · Investment</div>
+    <h2 class="sec">Clear cost breakdown — three ways to grow.</h2>
+    <p class="muted" style="margin-top:12px">Every plan includes a dedicated account manager, a content calendar you approve before anything goes live, replies within one business day, and a free reel starter pack before you commit. Full case studies &amp; client references shared on our call.</p></div>
+  <div class="grid price">
+    <div class="card plan"><div class="nm">Starter</div><div class="amt num">$349</div><div class="per">/ 90 days</div>
+      <ul>
+        <li>Both profiles optimised + branded highlights</li>
+        <li>12 reels edited from your footage</li>
+        <li>12 posts / carousels + captions &amp; SEO</li>
+        <li>Monthly performance report</li>
+      </ul>
+      <a class="pay" href="https://www.paypal.com/ncp/payment/UAZZ9RNALDM9L" target="_blank" rel="noopener">Pay $349 &amp; start →</a></div>
+    <div class="card plan reco"><div class="reco-badge">★ Recommended</div><div class="nm">Growth</div><div class="amt num">$549</div><div class="per">/ 90 days</div>
+      <ul>
+        <li>Everything in Starter</li>
+        <li>36 reels (3/week) across both brands</li>
+        <li>Cross-promotion capt_liam → devlinyachts</li>
+        <li>DM automation + tracked link hub</li>
+        <li>Media / event collabs + following clean-up</li>
+        <li>Fortnightly strategy call</li>
+      </ul>
+      <a class="pay" href="https://www.paypal.com/ncp/payment/GYT99UT2FCUNJ" target="_blank" rel="noopener">Pay $549 &amp; start →</a></div>
+    <div class="card plan"><div class="nm">Full Partner</div><div class="amt num">$899</div><div class="per">/ 90 days</div>
+      <ul>
+        <li>Everything in Growth</li>
+        <li>Brokerage landing page + SEO</li>
+        <li>UHNW / charter ads management</li>
+        <li>Owner, broker &amp; media outreach + PR pitching</li>
+        <li>Weekly reporting</li>
+      </ul>
+      <a class="pay" href="https://www.paypal.com/ncp/payment/EYPF5TK2AZR5E" target="_blank" rel="noopener">Pay $899 &amp; start →</a></div>
+  </div>
+  <div class="card" style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;background:var(--blue-l);border-color:var(--blue)">
+    <div><b>Prefer to test first?</b> <span class="muted">Try a 1-month trial before the 90-day plan.</span></div>
+    <a class="pay" style="margin:0" href="https://www.paypal.com/ncp/payment/NF3N97BSNYD7A" target="_blank" rel="noopener">Start 1-month trial · $179 →</a>
+  </div>
+  <p class="muted" style="font-size:13px">Prices in USD for a 90-day engagement. Secure PayPal checkout. Ad spend is paid directly to the platform. No long-term lock-in.</p>
+</div></section>
+
+<section class="band"><div class="wrap"><div class="cta grid" style="gap:22px">
+  <div><div class="eyebrow">Next steps</div>
+    <h2 class="sec">Let's get the call booked and build Devlin Yachts into a name the industry knows.</h2></div>
+  <div class="grid steps">
+    <div class="step"><div class="n">01</div><p style="margin-top:6px"><b>A short call.</b> We walk through this plan, your goals for Devlin Yachts, and answer every question — including references.</p></div>
+    <div class="step"><div class="n">02</div><p style="margin-top:6px"><b>Free reel starter pack.</b> 3 concepts for your approval — yours to keep either way.</p></div>
+    <div class="step"><div class="n">03</div><p style="margin-top:6px"><b>Kick-off within 7 days.</b> Positioning live and the funnel between your two brands running.</p></div>
+  </div>
+  <div><a href="https://nexotize-proposals.netlify.app/book.html" target="_blank" rel="noopener" style="display:inline-block;background:#fff;color:#0f3b66;text-decoration:none;font-weight:700;padding:13px 24px;border-radius:12px">📅 Book a 20-minute call →</a></div>
+  <div class="divider" style="background:rgba(255,255,255,.25)"></div>
+  <div class="contact">
+    <span>Email&nbsp; <b>info@nexotize.com</b></span>
+    <span>Web&nbsp; <b>nexotize.com</b></span>
+    <span>Phone / WhatsApp&nbsp; <b class="num">+91 92705 85180</b></span>
+  </div>
+</div></div></section>
+
+<section class="foot band" style="padding-block:26px"><div class="wrap">
+  <p>NEXOTIZEMEDIA · Primary Nexotize Digital Pvt Ltd — social media growth, influencer marketing, websites, SEO &amp; video.
+     Prepared for Liam Devlin (@capt_liam · @devlinyachts). Instagram figures from a public profile review on 22 Nov 2026.</p>
+</div></section>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Book a Call · Nexotize</title>
+<style>html,body{margin:0}
+  :root{--bg:#f4f8fc;--surface:#fff;--panel:#eaf2fb;--line:#d7e4f2;--fg:#0c1b2e;--muted:#5b6f88;
+    --navy:#0f3b66;--blue:#1f6fe0;--blue-d:#0d4aa0;--blue-l:#e6f0fd;--good:#1f9d74;--good-l:#e3f6ee;
+    --grad:linear-gradient(135deg,#0f3b66,#1f6fe0 60%,#5aa8f0);color-scheme:light}
+  *{box-sizing:border-box}
+  body{background:var(--bg);color:var(--fg);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6}
+  h1,h2,.eyebrow{font-family:"Space Grotesk",Inter,system-ui,sans-serif}
+  .wrap{max-width:720px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+  .hero{background:var(--grad);color:#fff}.hero .wrap{padding-block:clamp(36px,8vw,64px)}
+  .eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:rgba(255,255,255,.85)}
+  .hero h1{font-size:clamp(28px,5vw,44px);font-weight:600;margin:14px 0 0;letter-spacing:-.01em}
+  .hero p{margin-top:12px;color:rgba(255,255,255,.92);max-width:52ch}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 14px 34px -28px rgba(15,60,130,.45)}
+  .band{padding-block:28px}
+  .lbl{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;font-family:"Space Grotesk",sans-serif;margin:0 0 10px}
+  .chips{display:flex;flex-wrap:wrap;gap:9px}
+  .chip{border:1px solid var(--line);background:var(--surface);border-radius:11px;padding:9px 12px;font-size:13.5px;cursor:pointer;font-variant-numeric:tabular-nums;min-width:0}
+  .chip small{display:block;color:var(--muted);font-size:11px}
+  .chip:hover{border-color:var(--blue)}
+  .chip.sel{background:var(--grad);color:#fff;border-color:transparent}
+  .chip.sel small{color:rgba(255,255,255,.85)}
+  .chip[disabled]{opacity:.38;cursor:not-allowed;text-decoration:line-through}
+  form{display:grid;gap:12px;margin-top:4px}
+  label.f{display:grid;gap:5px;font-size:13px;color:var(--muted);font-weight:600}
+  input,textarea{font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--fg);width:100%}
+  input:focus,textarea:focus{outline:2px solid var(--blue);border-color:var(--blue)}
+  .btn{background:var(--grad);color:#fff;border:0;border-radius:12px;padding:13px 18px;font-weight:700;font-size:15px;cursor:pointer}
+  .btn[disabled]{opacity:.5;cursor:not-allowed}
+  .pick{font-size:13px;color:var(--muted);margin-top:8px}
+  .pick b{color:var(--fg)}
+  .ok{display:none;text-align:center;padding:8px}
+  .ok .big{font-size:40px}.ok h2{margin:8px 0 4px;font-weight:600}
+  .ok a{color:var(--blue);font-weight:600}
+  .err{color:#d6463f;font-size:13px;min-height:16px}
+  .foot{color:var(--muted);font-size:12px;text-align:center}
+  @media(max-width:520px){.chips{gap:7px}.chip{padding:8px 10px;font-size:13px}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+</head>
+<body>
+<section class="hero"><div class="wrap">
+  <div class="eyebrow">Nexotize · 20-minute call</div>
+  <h1>Book a quick call.</h1>
+  <p>Pick a time that works for you. We'll walk through your Instagram growth plan and answer every question — no pressure.</p>
+</div></section>
+
+<main class="wrap band">
+  <div class="card" id="booker">
+    <p class="lbl">1 · Pick a day</p>
+    <div class="chips" id="days"></div>
+    <p class="lbl" style="margin-top:22px">2 · Pick a time <span style="text-transform:none;letter-spacing:0;font-weight:400">(IST)</span></p>
+    <div class="chips" id="times"><span class="muted" style="font-size:13px">Choose a day first.</span></div>
+    <p class="pick" id="pick"></p>
+    <form id="f" style="margin-top:14px">
+      <p class="lbl" style="margin:0">3 · Your details</p>
+      <label class="f">Name<input id="name" required autocomplete="name"></label>
+      <label class="f">Email<input id="email" type="email" required autocomplete="email"></label>
+      <label class="f">Phone / WhatsApp<input id="phone" autocomplete="tel"></label>
+      <label class="f">Company / Instagram<input id="company"></label>
+      <label class="f">What would you like to cover? (optional)<textarea id="topic" rows="2"></textarea></label>
+      <div class="err" id="err"></div>
+      <button class="btn" id="submit" type="submit" disabled>Confirm booking</button>
+    </form>
+  </div>
+
+  <div class="card ok" id="ok">
+    <div class="big">✅</div>
+    <h2>You're booked!</h2>
+    <p class="muted" id="okwhen"></p>
+    <p>A confirmation with the join link is on its way to your inbox.</p>
+    <p id="okmeet"></p>
+  </div>
+  <p class="foot" style="margin-top:18px">NEXOTIZEMEDIA · we reply within one business day.</p>
+</main>
+
+<script>
+  // ---- config ----
+  var API = "https://script.google.com/macros/s/AKfycbxWcfUfYcYOdBxC3WUA-6aB_dpZEYdjLSz5PsmQ02tULd2vbSFGQxVX1wlb_Bm1CgMZ5g/exec";
+  var SECRET = "GRmwI39InBzVFrAb7oCdBlGJ";
+  var DAYS_OK = [1,2,3,4,5,6];          // Mon..Sat (0=Sun)
+  var START = 10, END = 19, STEP = 20;  // 10:00–19:00 IST, 20-min slots
+  var HORIZON = 21;                      // days ahead to offer
+  var MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var WK = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  var sel = { date:null, time:null };
+
+  function slots(){
+    var out=[], t=START*60;
+    while(t + STEP <= END*60){ out.push(String((t/60|0)).padStart(2,"0")+":"+String(t%60).padStart(2,"0")); t+=STEP; }
+    return out;
+  }
+  function buildDays(){
+    var el=document.getElementById("days"), n=new Date(), added=0;
+    for(var i=0;i<HORIZON && added<12;i++){
+      var d=new Date(n.getFullYear(),n.getMonth(),n.getDate()+i);
+      if(DAYS_OK.indexOf(d.getDay())<0) continue;
+      added++;
+      var iso=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+      var c=document.createElement("button"); c.type="button"; c.className="chip";
+      c.innerHTML=WK[d.getDay()]+" <small>"+d.getDate()+" "+MONTHS[d.getMonth()]+"</small>";
+      c.onclick=function(iso,c){return function(){pickDay(iso,c)}}(iso,c);
+      el.appendChild(c);
+    }
+  }
+  function pickDay(iso,c){
+    sel.date=iso; sel.time=null;
+    [].forEach.call(document.querySelectorAll("#days .chip"),function(x){x.classList.remove("sel")});
+    c.classList.add("sel");
+    renderTimes([]); updatePick();
+    // disable already-booked
+    if(API.indexOf("BOOKING_API_URL")<0){
+      fetch(API+"?date="+iso).then(function(r){return r.json()}).then(function(j){ renderTimes(j.booked||[]) }).catch(function(){});
+    }
+  }
+  function renderTimes(booked){
+    var el=document.getElementById("times"); el.innerHTML="";
+    slots().forEach(function(t){
+      var c=document.createElement("button"); c.type="button"; c.className="chip"; c.textContent=t;
+      if(booked.indexOf(t)>=0) c.disabled=true;
+      c.onclick=function(){ sel.time=t;
+        [].forEach.call(document.querySelectorAll("#times .chip"),function(x){x.classList.remove("sel")});
+        c.classList.add("sel"); updatePick(); };
+      el.appendChild(c);
+    });
+  }
+  function updatePick(){
+    var p=document.getElementById("pick"), ok=sel.date&&sel.time;
+    p.innerHTML = ok ? "Selected: <b>"+sel.date+" · "+sel.time+" IST</b>" : "";
+    document.getElementById("submit").disabled = !ok;
+  }
+  document.getElementById("f").addEventListener("submit",function(e){
+    e.preventDefault();
+    var err=document.getElementById("err"); err.textContent="";
+    if(!sel.date||!sel.time){ err.textContent="Please pick a day and time."; return; }
+    var btn=document.getElementById("submit"); btn.disabled=true; btn.textContent="Booking…";
+    var payload={ secret:SECRET, date:sel.date, time:sel.time,
+      name:val("name"), email:val("email"), phone:val("phone"),
+      company:val("company"), topic:val("topic") };
+    if(API.indexOf("BOOKING_API_URL")>=0){ err.textContent="Booking is not connected yet."; btn.disabled=false; btn.textContent="Confirm booking"; return; }
+    fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)})
+      .then(function(r){return r.json()})
+      .then(function(j){
+        if(j && j.ok){
+          document.getElementById("booker").style.display="none";
+          var ok=document.getElementById("ok"); ok.style.display="block";
+          document.getElementById("okwhen").innerHTML="<b>"+sel.date+" · "+sel.time+" IST</b>";
+          if(j.meet) document.getElementById("okmeet").innerHTML='Join link: <a href="'+j.meet+'">'+j.meet+'</a>';
+        } else { err.textContent=(j&&j.error)||"Something went wrong, please try again."; btn.disabled=false; btn.textContent="Confirm booking"; }
+      }).catch(function(){ err.textContent="Network error, please try again."; btn.disabled=false; btn.textContent="Confirm booking"; });
+  });
+  function val(id){ return (document.getElementById(id).value||"").trim(); }
+  buildDays();
+</script>
+</body>
+</html>

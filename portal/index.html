@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>NEXOTIZE — Client Login</title>
+<style>
+:root { color-scheme:light; --ink:#0b0b0b; --ink-2:#52514e; --muted:#898781;
+  --ring:rgba(11,11,11,0.12); --s1:#2a78d6; }
+* { box-sizing:border-box; }
+body { margin:0; min-height:100vh; display:grid; place-items:center;
+  background:linear-gradient(135deg,#eef3fb 0%,#f6eefb 50%,#fdf0e8 100%);
+  font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--ink); padding:20px; }
+.box { width:100%; max-width:380px; background:#fff; border:1px solid var(--ring);
+  border-radius:16px; padding:30px 26px; box-shadow:0 18px 50px rgba(20,20,40,0.12); }
+.logo { font-size:26px; font-weight:800; letter-spacing:1.5px; text-align:center;
+  background:linear-gradient(90deg,#2a78d6,#8b5cf6,#eb6834);
+  -webkit-background-clip:text; background-clip:text; color:transparent; }
+.logo-sub { display:block; text-align:center; font-size:10px; font-weight:700; color:var(--muted);
+  letter-spacing:3px; margin-top:2px; }
+.title { text-align:center; margin:18px 0 20px; font-size:15px; color:var(--ink-2); }
+label { display:block; font-size:12px; font-weight:700; color:var(--ink-2); margin:0 0 5px; letter-spacing:.3px; }
+input { width:100%; padding:11px 13px; font-size:15px; border:1px solid var(--ring); border-radius:10px;
+  margin-bottom:14px; background:#fcfcfb; }
+input:focus { outline:2px solid var(--s1); border-color:var(--s1); }
+button { width:100%; padding:12px; font-size:15px; font-weight:700; color:#fff; border:0; border-radius:10px;
+  cursor:pointer; background:linear-gradient(90deg,#2a78d6,#8b5cf6,#eb6834); }
+button:disabled { opacity:.6; cursor:wait; }
+.msg { min-height:18px; margin-top:12px; font-size:13px; text-align:center; color:#c0392b; }
+.foot { margin-top:18px; text-align:center; font-size:12px; color:var(--muted); }
+.foot a { color:var(--s1); text-decoration:none; }
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="logo">NEXOTIZE<span class="logo-sub">CLIENT PORTAL</span></div>
+  <div class="title">Sign in to your campaign dashboard</div>
+  <form id="f" autocomplete="off">
+    <label for="u">Username</label>
+    <input id="u" name="u" type="text" autocapitalize="none" spellcheck="false" required>
+    <label for="p">Password</label>
+    <input id="p" name="p" type="password" required>
+    <button id="btn" type="submit">Sign in</button>
+    <div class="msg" id="msg"></div>
+  </form>
+  <div class="foot">Need access? <a href="mailto:info@nexotize.com">info@nexotize.com</a></div>
+</div>
+<script>
+const USERS = {"carla": {"salt": "4a27c89d105e6da8ebf446813b382984", "iters": 200000, "verify": "1ffe6937b29882dc4e24420d660bee6942247ad01506dc267eadaa779d550b88", "cipher": "884e95a1ea66dd715d983c889036237dc39975cbeff7c3a2da8676"}, "windsor": {"salt": "9c9da81255b5fbc738581021da52f0a0", "iters": 200000, "verify": "1a96da2c1b2666b7e55599a27aaa74347016d47999ff8f7db1813872f3e19a36", "cipher": "1b24ee41bccc1e19b3c9f0b787c0d49aa76262fd05a0fb3c"}};
+const te = new TextEncoder(), td = new TextDecoder();
+function hb(h){ const a=new Uint8Array(h.length/2); for(let i=0;i<a.length;i++) a[i]=parseInt(h.substr(i*2,2),16); return a; }
+function bh(b){ return Array.from(b).map(x=>x.toString(16).padStart(2,'0')).join(''); }
+function cat(a,b){ const o=new Uint8Array(a.length+b.length); o.set(a,0); o.set(b,a.length); return o; }
+async function sha256(b){ return new Uint8Array(await crypto.subtle.digest('SHA-256', b)); }
+async function derive(pw, salt, iters){
+  const km = await crypto.subtle.importKey('raw', te.encode(pw), 'PBKDF2', false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits({name:'PBKDF2', salt, iterations:iters, hash:'SHA-256'}, km, 512);
+  return new Uint8Array(bits);
+}
+async function keystream(key, n){
+  let out=new Uint8Array(0), i=0;
+  while(out.length<n){ const ctr=new Uint8Array(4); new DataView(ctr.buffer).setUint32(0,i,false);
+    out=cat(out, await sha256(cat(key,ctr))); i++; }
+  return out.slice(0,n);
+}
+const f=document.getElementById('f'), msg=document.getElementById('msg'), btn=document.getElementById('btn');
+f.addEventListener('submit', async (e)=>{
+  e.preventDefault(); msg.style.color='#c0392b'; msg.textContent='';
+  const user=document.getElementById('u').value.trim().toLowerCase();
+  const pw=document.getElementById('p').value;
+  const u=USERS[user];
+  if(!u){ msg.textContent='Wrong username or password.'; return; }
+  btn.disabled=true; btn.textContent='Checking…'; msg.style.color='#52514e'; msg.textContent='Verifying…';
+  try{
+    const dk=await derive(pw, hb(u.salt), u.iters);
+    const verify=dk.slice(0,32), skey=dk.slice(32,64);
+    if(bh(verify)!==u.verify){ throw new Error('bad'); }
+    const cipher=hb(u.cipher); const ks=await keystream(skey, cipher.length);
+    const slug=td.decode(cipher.map((b,i)=>b^ks[i]));
+    msg.style.color='#006300'; msg.textContent='Welcome — opening your dashboard…';
+    location.href='../c/'+slug+'.html';
+  }catch(err){
+    btn.disabled=false; btn.textContent='Sign in';
+    msg.style.color='#c0392b'; msg.textContent='Wrong username or password.';
+  }
+});
+</script>
+</body>
+</html>
