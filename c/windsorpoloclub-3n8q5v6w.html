@@ -199,21 +199,23 @@ body { position:relative; overflow-x:hidden; }
 .funnel { display:flex; flex-direction:column; gap:12px; }
 .fn-row { display:flex; align-items:center; gap:16px; }
 .fn-track { flex:1 1 auto; display:flex; justify-content:center; min-width:0; }
-.fn-bar { width:var(--w); min-width:56px; min-height:48px; padding:0 14px; border-radius:13px; white-space:nowrap;
-  display:flex; align-items:center; justify-content:center; color:#fff; font-weight:800; font-size:19px;
-  box-shadow:0 12px 26px rgba(40,40,90,.18); }
-.js section#funnel.reveal .fn-bar { width:0; min-width:0; padding:0; }
-.js section#funnel.reveal-in .fn-bar { width:var(--w); min-width:56px; padding:0 14px;
+.fn-bar { width:var(--w); min-width:64px; min-height:52px; padding:9px 18px; border-radius:13px; overflow:hidden;
+  display:flex; align-items:center; justify-content:center; text-align:center; line-height:1.2;
+  color:#fff; font-weight:800; font-size:16px; box-shadow:0 12px 26px rgba(40,40,90,.18); }
+.fn-val { display:inline-block; }
+.js section#funnel.reveal .fn-bar { width:0; min-width:0; padding:9px 0; }
+.js section#funnel.reveal-in .fn-bar { width:var(--w); min-width:64px; padding:9px 18px;
   transition:width 1s cubic-bezier(.2,.8,.2,1), min-width 1s, padding 1s; transition-delay:var(--d,0s); }
-.fn-meta { flex:0 0 42%; }
+.fn-meta { flex:0 0 46%; }
 .fn-label { font-weight:700; font-size:14px; }
+.fn-strat { font-size:13px; color:var(--ink-2); line-height:1.45; }
 .fn-conv { display:block; font-size:12px; color:var(--muted); margin-top:1px; }
 @media (max-width:560px) { .fn-row { flex-direction:column; align-items:stretch; gap:4px; }
   .fn-meta { flex:none; } .fn-track { justify-content:flex-start; } }
 @media (prefers-reduced-motion: reduce) {
   .aurora span, .logo { animation:none !important; }
   .js section.reveal { opacity:1 !important; transform:none !important; }
-  .js section#funnel .fn-bar { width:var(--w) !important; min-width:56px !important; padding:0 14px !important; }
+  .js section#funnel .fn-bar { width:var(--w) !important; min-width:64px !important; padding:9px 18px !important; }
   .js section.reveal svg polyline { stroke-dashoffset:0 !important; }
   .card, .tilt { transition:none !important; }
 }
