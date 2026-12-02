@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Windsor Polo Club Academy — NEXOTIZE Campaign</title>
+<script>document.documentElement.classList.add('js');</script>
 <style>
 :root { color-scheme: light;
   --page:#f9f9f7; --surface:#fcfcfb; --ink:#0b0b0b; --ink-2:#52514e; --muted:#898781;
@@ -168,9 +169,58 @@ svg text { fill:var(--muted); font-size:11px; font-family:system-ui,sans-serif; 
   font-size:13px; display:flex; gap:8px 20px; flex-wrap:wrap; align-items:center; }
 .book-btn { display:inline-block; border:1px solid var(--s1); color:var(--s1); padding:7px 14px; border-radius:8px; font-weight:600; }
 .muted { color:var(--muted); }
+/* ---- colour · depth · motion ------------------------------------------ */
+body { position:relative; overflow-x:hidden; }
+.aurora { position:fixed; inset:0; z-index:-1; overflow:hidden; pointer-events:none; }
+.aurora span { position:absolute; display:block; border-radius:50%; filter:blur(72px); opacity:.42; }
+.aurora .a1 { width:48vw; height:48vw; left:-12vw; top:-12vw; background:radial-gradient(circle at 30% 30%,#6ea8ff,transparent 70%); animation:drift1 26s ease-in-out infinite; }
+.aurora .a2 { width:42vw; height:42vw; right:-14vw; top:4vw; background:radial-gradient(circle at 60% 40%,#c9a7ff,transparent 70%); animation:drift2 32s ease-in-out infinite; }
+.aurora .a3 { width:46vw; height:46vw; left:16vw; bottom:-22vw; background:radial-gradient(circle at 50% 50%,#ffb98a,transparent 70%); animation:drift3 30s ease-in-out infinite; }
+@keyframes drift1 { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(6vw,4vw) scale(1.12)} }
+@keyframes drift2 { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(-5vw,5vw) scale(1.15)} }
+@keyframes drift3 { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(4vw,-4vw) scale(1.1)} }
+.wrap { position:relative; z-index:1; }
+.card { transition:box-shadow .3s ease, transform .22s ease; }
+.card:hover { box-shadow:0 16px 36px rgba(30,30,70,.10); }
+.logo { background-size:220% auto; animation:shimmer 7s linear infinite; }
+@keyframes shimmer { to { background-position:220% center; } }
+.kpi { position:relative; overflow:hidden; will-change:transform; }
+.kpi::before { content:""; position:absolute; left:0; top:0; height:100%; width:4px;
+  background:linear-gradient(180deg,#2a78d6,#8b5cf6,#eb6834); }
+.kpi .v { background:linear-gradient(120deg,#1f66c4,#8b5cf6); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.tilt { transition:transform .18s ease-out; }
+.js section.reveal { opacity:0; transform:translateY(20px); }
+.js section.reveal.reveal-in { opacity:1; transform:none; transition:opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
+.js section.reveal svg polyline { stroke-dasharray:var(--len,0); stroke-dashoffset:var(--len,0); }
+.js section.reveal.reveal-in svg polyline { stroke-dashoffset:0; transition:stroke-dashoffset 1.3s ease; }
+/* leads funnel */
+.fn-card { padding:20px 18px; }
+.fn-headline { font-size:15px; font-weight:600; margin-bottom:14px; }
+.funnel { display:flex; flex-direction:column; gap:12px; }
+.fn-row { display:flex; align-items:center; gap:16px; }
+.fn-track { flex:1 1 auto; display:flex; justify-content:center; min-width:0; }
+.fn-bar { width:var(--w); min-width:56px; min-height:48px; padding:0 14px; border-radius:13px; white-space:nowrap;
+  display:flex; align-items:center; justify-content:center; color:#fff; font-weight:800; font-size:19px;
+  box-shadow:0 12px 26px rgba(40,40,90,.18); }
+.js section#funnel.reveal .fn-bar { width:0; min-width:0; padding:0; }
+.js section#funnel.reveal-in .fn-bar { width:var(--w); min-width:56px; padding:0 14px;
+  transition:width 1s cubic-bezier(.2,.8,.2,1), min-width 1s, padding 1s; transition-delay:var(--d,0s); }
+.fn-meta { flex:0 0 42%; }
+.fn-label { font-weight:700; font-size:14px; }
+.fn-conv { display:block; font-size:12px; color:var(--muted); margin-top:1px; }
+@media (max-width:560px) { .fn-row { flex-direction:column; align-items:stretch; gap:4px; }
+  .fn-meta { flex:none; } .fn-track { justify-content:flex-start; } }
+@media (prefers-reduced-motion: reduce) {
+  .aurora span, .logo { animation:none !important; }
+  .js section.reveal { opacity:1 !important; transform:none !important; }
+  .js section#funnel .fn-bar { width:var(--w) !important; min-width:56px !important; padding:0 14px !important; }
+  .js section.reveal svg polyline { stroke-dashoffset:0 !important; }
+  .card, .tilt { transition:none !important; }
+}
 </style>
 </head>
 <body>
+<div class="aurora"><span class="a1"></span><span class="a2"></span><span class="a3"></span></div>
 <div class="wrap">
   <header class="brand">
     <span class="logo">NEXOTIZE<span class="logo-sub">CLIENT PORTAL</span></span>
@@ -192,6 +242,7 @@ svg text { fill:var(--muted); font-size:11px; font-family:system-ui,sans-serif; 
 
   <section id="glance"><h2>Campaign at a glance</h2><div class="kpis"><div class="card kpi"><div class="v">715</div><div class="l">Instagram followers</div></div><div class="card kpi"><div class="v">3.6k</div><div class="l">Facebook followers</div><div class="d up">↑ 2.9k (+414%) since start</div></div><div class="card kpi"><div class="v">10.22%</div><div class="l">Engagement</div></div><div class="card kpi"><div class="v">52</div><div class="l">Posts / reels</div></div><div class="card kpi"><div class="v">55k</div><div class="l">Reach / impressions <span class="ex-tag">example</span></div></div><div class="card kpi"><div class="v">12</div><div class="l">Leads / enquiries <span class="ex-tag">example</span></div></div></div><div class="ex-note">Items marked <b>example</b> are sample figures — live tracking from your account insights is being connected, and these will show your real numbers.</div></section>
   <section id="compare"><h2>Before vs now</h2><div class="two"><div class="card compare"><div class="cmp-label">Facebook followers</div><div class="cmp-row"><div class="cmp-col"><div class="cmp-small">At start</div><div class="cmp-v">700</div></div><div class="cmp-arrow">→</div><div class="cmp-col"><div class="cmp-small">Now</div><div class="cmp-v" style="color:var(--good-ink)">3.6k</div></div><div class="cmp-pct">+414%</div></div></div></div></section>
+  
   <section id="growth"><h2>Growth</h2><div class="two"><div class="card"><div class="chart-title" style="color:var(--s1)">Instagram followers</div><svg viewBox="0 0 520 210" width="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-label="IG followers chart">
 <defs><linearGradient id="gig_followers" x1="0" y1="0" x2="0" y2="1">
 <stop offset="0" stop-color="var(--s1)" stop-opacity="0.22"/><stop offset="1" stop-color="var(--s1)" stop-opacity="0"/>
@@ -236,5 +287,59 @@ svg text { fill:var(--muted); font-size:11px; font-family:system-ui,sans-serif; 
     <span style="margin-left:auto; color:var(--muted)">&copy; 2026 NEXOTIZE</span>
   </div>
 </div>
+<script>
+(function(){
+  const rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('svg polyline').forEach(function(p){
+    try{ var L=p.getTotalLength(); if(L) p.style.setProperty('--len', L.toFixed(1)); }catch(e){}
+  });
+  var secs = Array.prototype.slice.call(document.querySelectorAll('section'));
+  secs.forEach(function(s){ s.classList.add('reveal'); });
+  var reveal = function(s){ s.classList.add('reveal-in'); };
+  if('IntersectionObserver' in window && !rm){
+    var io=new IntersectionObserver(function(es,o){
+      es.forEach(function(e){ if(e.isIntersecting){ reveal(e.target); o.unobserve(e.target); } });
+    },{rootMargin:'0px 0px -8% 0px', threshold:0.08});
+    secs.forEach(function(s){ io.observe(s); });
+  } else { secs.forEach(reveal); }
+  var counters=document.querySelectorAll('.kpi .v, .sc-v, .cmp-v, .ring-v, .fn-val');
+  var animNum=function(el){
+    var raw=el.textContent.trim();
+    var m=raw.match(/^([^0-9-]*)(-?[0-9][0-9,]*(?:\.[0-9]+)?)(.*)$/);
+    if(!m) return;
+    var pre=m[1], bodyNum=m[2], suf=m[3];
+    var dec=(bodyNum.split('.')[1]||'').length;
+    var grouped=bodyNum.indexOf(',')>-1;
+    var target=parseFloat(bodyNum.replace(/,/g,''));
+    if(isNaN(target)) return;
+    var fmt=function(n){ var s=n.toFixed(dec);
+      if(grouped){ var parts=s.split('.'); parts[0]=parts[0].replace(/\B(?=(\d{3})+(?!\d))/g,','); s=parts.join('.'); }
+      return s; };
+    if(rm){ el.textContent=pre+fmt(target)+suf; return; }
+    var dur=900, t0=performance.now();
+    var step=function(t){ var k=Math.min(1,(t-t0)/dur); k=1-Math.pow(1-k,3);
+      el.textContent=pre+fmt(target*k)+suf;
+      if(k<1) requestAnimationFrame(step); else el.textContent=pre+fmt(target)+suf; };
+    requestAnimationFrame(step);
+  };
+  if('IntersectionObserver' in window){
+    var co=new IntersectionObserver(function(es,o){
+      es.forEach(function(e){ if(e.isIntersecting){ animNum(e.target); o.unobserve(e.target); } });
+    },{threshold:0.4});
+    Array.prototype.forEach.call(counters,function(c){ co.observe(c); });
+  } else { Array.prototype.forEach.call(counters, animNum); }
+  if(!rm && matchMedia('(hover:hover) and (pointer:fine)').matches){
+    document.querySelectorAll('.kpi, .compare').forEach(function(card){
+      card.classList.add('tilt');
+      card.addEventListener('pointermove', function(e){
+        var r=card.getBoundingClientRect();
+        var px=(e.clientX-r.left)/r.width-0.5, py=(e.clientY-r.top)/r.height-0.5;
+        card.style.transform='perspective(650px) rotateX('+(-py*7).toFixed(2)+'deg) rotateY('+(px*9).toFixed(2)+'deg) translateY(-3px)';
+      });
+      card.addEventListener('pointerleave', function(){ card.style.transform=''; });
+    });
+  }
+})();
+</script>
 </body>
 </html>
