@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carole Bratt Property — Instagram Growth Proposal | Nexotize Media</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+  :root {
+    --blue: #0057FF;
+    --blue-light: #EEF3FF;
+    --dark: #0D0F1A;
+    --mid: #3A3D52;
+    --grey: #8A8FA8;
+    --border: #E8EAF2;
+    --white: #FFFFFF;
+    --green: #00C853;
+    --amber: #FFB300;
+    --red: #FF3B30;
+    --card-shadow: 0 2px 20px rgba(0,0,0,0.07);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #F7F8FC;
+    color: var(--dark);
+    line-height: 1.6;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #0D0F1A 0%, #1A2050 60%, #0057FF 100%);
+    padding: 60px 24px 80px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 320px; height: 320px;
+    background: radial-gradient(circle, rgba(0,87,255,0.3) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero .brand {
+    font-size: 11px; font-weight: 700; letter-spacing: 3px;
+    color: rgba(255,255,255,0.5); text-transform: uppercase; margin-bottom: 32px;
+  }
+  .hero .avatar {
+    width: 80px; height: 80px; border-radius: 50%;
+    display: block; object-fit: cover;
+    margin: 0 auto 24px; border: 3px solid rgba(255,255,255,0.2);
+  }
+  .hero h1 {
+    font-size: clamp(28px, 5vw, 48px); font-weight: 800;
+    color: white; line-height: 1.2; margin-bottom: 12px;
+  }
+  .hero .sub {
+    font-size: 16px; color: rgba(255,255,255,0.65);
+    margin-bottom: 32px;
+  }
+  .hero .badge {
+    display: inline-block;
+    background: rgba(0,87,255,0.3); border: 1px solid rgba(0,87,255,0.6);
+    color: #90BBFF; font-size: 12px; font-weight: 600;
+    padding: 6px 16px; border-radius: 20px; letter-spacing: 0.5px;
+  }
+
+  /* CONTAINER */
+  .container { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+
+  /* SECTION */
+  .section { padding: 48px 0; border-bottom: 1px solid var(--border); }
+  .section:last-child { border-bottom: none; }
+
+  .section-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 2.5px;
+    color: var(--blue); text-transform: uppercase; margin-bottom: 8px;
+  }
+  .section-title {
+    font-size: clamp(22px, 4vw, 30px); font-weight: 800;
+    color: var(--dark); line-height: 1.25; margin-bottom: 16px;
+  }
+  .section-body {
+    font-size: 15px; color: var(--mid); line-height: 1.75;
+  }
+
+  /* STATS GRID */
+  .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 28px; }
+  .stat-card {
+    background: var(--white); border-radius: 14px;
+    border: 1px solid var(--border); padding: 20px;
+    text-align: center; box-shadow: var(--card-shadow);
+  }
+  .stat-card .num { font-size: 26px; font-weight: 800; color: var(--dark); }
+  .stat-card .num.red { color: var(--red); }
+  .stat-card .num.amber { color: var(--amber); }
+  .stat-card .lbl { font-size: 11px; color: var(--grey); margin-top: 4px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; }
+
+  /* AUDIT SCORECARD */
+  .audit-list { margin-top: 24px; display: flex; flex-direction: column; gap: 12px; }
+  .audit-item {
+    display: flex; align-items: flex-start; gap: 14px;
+    background: var(--white); border-radius: 12px;
+    border: 1px solid var(--border); padding: 16px 20px;
+    box-shadow: var(--card-shadow);
+  }
+  .audit-item .dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    flex-shrink: 0; margin-top: 5px;
+  }
+  .dot.red { background: var(--red); }
+  .dot.amber { background: var(--amber); }
+  .dot.green { background: var(--green); }
+  .audit-item .txt { flex: 1; }
+  .audit-item .txt strong { font-size: 14px; font-weight: 700; color: var(--dark); display: block; margin-bottom: 2px; }
+  .audit-item .txt span { font-size: 13px; color: var(--mid); }
+  .audit-item .fix {
+    font-size: 11px; font-weight: 700; color: var(--blue);
+    background: var(--blue-light); padding: 3px 10px; border-radius: 20px;
+    white-space: nowrap; flex-shrink: 0;
+  }
+
+  /* STRATEGY CARDS */
+  .strategy-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 28px; }
+  .strategy-card {
+    background: var(--white); border-radius: 14px;
+    border: 1px solid var(--border); padding: 20px;
+    box-shadow: var(--card-shadow);
+  }
+  .strategy-card .icon { font-size: 24px; margin-bottom: 10px; }
+  .strategy-card h4 { font-size: 14px; font-weight: 700; color: var(--dark); margin-bottom: 6px; }
+  .strategy-card p { font-size: 13px; color: var(--mid); line-height: 1.6; }
+
+  /* ROADMAP */
+  .roadmap { margin-top: 28px; display: flex; flex-direction: column; gap: 0; }
+  .roadmap-phase {
+    display: flex; gap: 20px; position: relative; padding-bottom: 32px;
+  }
+  .roadmap-phase:last-child { padding-bottom: 0; }
+  .roadmap-left { display: flex; flex-direction: column; align-items: center; }
+  .roadmap-num {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--blue); color: white;
+    font-size: 13px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .roadmap-line {
+    width: 2px; background: var(--border); flex: 1; margin-top: 8px;
+  }
+  .roadmap-phase:last-child .roadmap-line { display: none; }
+  .roadmap-content { padding-top: 6px; flex: 1; }
+  .roadmap-content h4 { font-size: 15px; font-weight: 700; color: var(--dark); margin-bottom: 4px; }
+  .roadmap-content .phase-tag {
+    font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--blue); background: var(--blue-light); padding: 2px 8px; border-radius: 10px;
+    display: inline-block; margin-bottom: 8px;
+  }
+  .roadmap-content ul { padding-left: 0; list-style: none; }
+  .roadmap-content ul li {
+    font-size: 13px; color: var(--mid); padding: 4px 0;
+    display: flex; align-items: flex-start; gap: 8px;
+  }
+  .roadmap-content ul li::before { content: '→'; color: var(--blue); font-weight: 700; flex-shrink: 0; }
+
+  /* RESULTS */
+  .results-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 28px; }
+  .result-card {
+    background: linear-gradient(135deg, var(--blue-light), #F0F7FF);
+    border: 1px solid rgba(0,87,255,0.15); border-radius: 14px; padding: 20px;
+  }
+  .result-card .label { font-size: 11px; font-weight: 700; letter-spacing: 1px; color: var(--blue); text-transform: uppercase; margin-bottom: 6px; }
+  .result-card .from { font-size: 13px; color: var(--grey); text-decoration: line-through; }
+  .result-card .to { font-size: 22px; font-weight: 800; color: var(--dark); }
+
+  /* PRICING */
+  .pricing-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-top: 28px; }
+  .price-card {
+    background: var(--white); border: 1.5px solid var(--border);
+    border-radius: 16px; padding: 24px 20px; text-align: center;
+    box-shadow: var(--card-shadow); position: relative;
+  }
+  .price-card.featured {
+    border-color: var(--blue);
+    box-shadow: 0 4px 30px rgba(0,87,255,0.15);
+  }
+  .price-card .rec-badge {
+    position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+    background: var(--blue); color: white;
+    font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+    padding: 4px 14px; border-radius: 20px;
+  }
+  .price-card .tier { font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--grey); margin-bottom: 10px; }
+  .price-card .price { font-size: 32px; font-weight: 900; color: var(--dark); }
+  .price-card .price .curr { font-size: 18px; vertical-align: super; }
+  .price-card .period { font-size: 12px; color: var(--grey); margin-bottom: 16px; }
+  .price-card ul { text-align: left; list-style: none; padding: 0; margin-bottom: 20px; }
+  .price-card ul li { font-size: 12px; color: var(--mid); padding: 5px 0; display: flex; align-items: center; gap: 8px; }
+  .price-card ul li::before { content: '✓'; color: var(--green); font-weight: 700; }
+  .price-card .pay-btn {
+    display: block; width: 100%;
+    background: var(--blue); color: white;
+    font-size: 13px; font-weight: 700;
+    padding: 12px; border-radius: 10px;
+    text-decoration: none; text-align: center;
+  }
+  .price-card .pay-btn.outline {
+    background: transparent; color: var(--blue);
+    border: 1.5px solid var(--blue);
+  }
+
+  /* TRIAL BOX */
+  .trial-box {
+    background: linear-gradient(135deg, #FFF8E6, #FFFBF0);
+    border: 1.5px solid #FFD54F; border-radius: 14px; padding: 24px;
+    text-align: center; margin-top: 20px;
+  }
+  .trial-box h4 { font-size: 16px; font-weight: 800; color: #7B5500; margin-bottom: 6px; }
+  .trial-box p { font-size: 13px; color: #9A6E00; margin-bottom: 16px; }
+  .trial-box a {
+    display: inline-block; background: #FFB300; color: white;
+    font-size: 13px; font-weight: 700; padding: 12px 28px;
+    border-radius: 10px; text-decoration: none;
+  }
+
+  /* CTA SECTION */
+  .cta-section {
+    background: linear-gradient(135deg, #0D0F1A, #1A2050);
+    border-radius: 20px; padding: 48px 32px; text-align: center; margin: 48px 0;
+  }
+  .cta-section h2 { font-size: 26px; font-weight: 800; color: white; margin-bottom: 12px; }
+  .cta-section p { font-size: 15px; color: rgba(255,255,255,0.65); margin-bottom: 28px; }
+  .cta-section .book-btn {
+    display: inline-block;
+    background: var(--blue); color: white;
+    font-size: 15px; font-weight: 700;
+    padding: 16px 36px; border-radius: 12px;
+    text-decoration: none;
+  }
+  .cta-section .contact { font-size: 13px; color: rgba(255,255,255,0.4); margin-top: 20px; }
+  .cta-section .contact a { color: rgba(255,255,255,0.65); }
+
+  /* FOOTER */
+  .footer {
+    text-align: center; padding: 32px 24px;
+    font-size: 12px; color: var(--grey);
+  }
+
+  @media (max-width: 600px) {
+    .stats-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .strategy-grid { grid-template-columns: 1fr; }
+    .pricing-grid { grid-template-columns: 1fr; }
+    .results-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="container">
+    <div class="brand">Nexotize Media · Instagram Growth Proposal</div>
+    <img class="avatar" src="data:image/jpeg;base64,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" alt="Carole Bratt">
+    <h1>Carole Bratt Property</h1>
+    <div class="sub">@carolebrattproperty · Harpenden Property Market · UK</div>
+    <div class="badge">📋 Personalised Audit &amp; 90-Day Growth Plan</div>
+  </div>
+</div>
+
+<!-- CURRENT SITUATION -->
+<div style="background:white;">
+<div class="container">
+<div class="section">
+  <div class="section-label">Profile Snapshot</div>
+  <div class="section-title">Here's Where You Stand Today</div>
+  <div class="section-body">We reviewed your Instagram presence and your website. You've built real credibility in the Harpenden market — Senior and Director-level pedigree, top-tier agency experience. The brand is there. What's missing is the digital pipeline that turns your Instagram into actual enquiries.</div>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="num">1,294</div>
+      <div class="lbl">Followers</div>
+    </div>
+    <div class="stat-card">
+      <div class="num red">0.64%</div>
+      <div class="lbl">Engagement Rate</div>
+    </div>
+    <div class="stat-card">
+      <div class="num amber">~1</div>
+      <div class="lbl">Comments / Post</div>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+
+<!-- AUDIT SCORECARD -->
+<div class="container">
+<div class="section">
+  <div class="section-label">Free Audit</div>
+  <div class="section-title">What We Found — The Gaps Costing You Leads</div>
+
+  <div class="audit-list">
+    <div class="audit-item">
+      <div class="dot red"></div>
+      <div class="txt">
+        <strong>No Instagram Link on Your Website</strong>
+        <span>moveli.co.uk/agents/carole-bratt has no link to your IG profile. People researching you online never find your social presence — you're losing warm traffic daily.</span>
+      </div>
+      <div class="fix">FIX → 5 mins</div>
+    </div>
+    <div class="audit-item">
+      <div class="dot red"></div>
+      <div class="txt">
+        <strong>0.64% Engagement — Your Posts Aren't Reaching Your Own Followers</strong>
+        <span>Healthy engagement for property is 1–3%+. At 0.64%, Instagram's algorithm isn't showing your content. The fix is in the content format and posting strategy, not the number of posts.</span>
+      </div>
+      <div class="fix">FIX → Week 1</div>
+    </div>
+    <div class="audit-item">
+      <div class="dot red"></div>
+      <div class="txt">
+        <strong>No Booking CTA in Bio or Posts</strong>
+        <span>A buyer or seller landing on your profile has no immediate next step. No "Book a Valuation", no link, no direction. You're generating interest but not capturing it.</span>
+      </div>
+      <div class="fix">FIX → Day 1</div>
+    </div>
+    <div class="audit-item">
+      <div class="dot amber"></div>
+      <div class="txt">
+        <strong>No Social Proof in Content</strong>
+        <span>Reviews, sold stories, client results — these are the highest-converting content types in property. Currently missing from your feed strategy.</span>
+      </div>
+      <div class="fix">FIX → Month 1</div>
+    </div>
+    <div class="audit-item">
+      <div class="dot amber"></div>
+      <div class="txt">
+        <strong>No Short-Form Reels Strategy</strong>
+        <span>Reels are what's driving organic reach in UK property right now. Your competitors using 15–30 second market-insight Reels are getting 10x the reach of static posts.</span>
+      </div>
+      <div class="fix">FIX → Month 1</div>
+    </div>
+    <div class="audit-item">
+      <div class="dot green"></div>
+      <div class="txt">
+        <strong>Strong Professional Foundation</strong>
+        <span>Your brand credibility, market expertise and professional history are genuine differentiators. The audience is already there — it just needs activating.</span>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- STRATEGY -->
+<div style="background:white;">
+<div class="container">
+<div class="section">
+  <div class="section-label">Our Strategy</div>
+  <div class="section-title">What We'd Do for Carole Bratt Property</div>
+  <div class="section-body">Everything below is built specifically for the Harpenden property market — not a generic template, not copy-paste content. This is what's working for high-end UK property professionals right now.</div>
+
+  <div class="strategy-grid">
+    <div class="strategy-card">
+      <div class="icon">🎬</div>
+      <h4>Short-Form Reels That Get Reach</h4>
+      <p>15–30 second market update Reels, property tour walkthroughs, and "what's selling in Harpenden" content. Format that the algorithm rewards.</p>
+    </div>
+    <div class="strategy-card">
+      <div class="icon">⭐</div>
+      <h4>Social Proof System</h4>
+      <p>Turning past client results into content — sold stories, testimonials, before/after journey posts. The highest-converting format in your niche.</p>
+    </div>
+    <div class="strategy-card">
+      <div class="icon">📲</div>
+      <h4>One-Tap Booking Funnel</h4>
+      <p>Linktree/link-in-bio setup with direct "Book a Valuation" CTA. Instagram → booking, with no friction. Every post and Reel drives to it.</p>
+    </div>
+    <div class="strategy-card">
+      <div class="icon">🔗</div>
+      <h4>Website × Instagram Bridge</h4>
+      <p>Getting your Instagram linked across all touchpoints — moveli profile, Google Business, email signature. Closing the gap between your web traffic and your social audience.</p>
+    </div>
+    <div class="strategy-card">
+      <div class="icon">📊</div>
+      <h4>Engagement Growth Plan</h4>
+      <p>Targeted hashtag strategy, reply management, and community engagement to push your rate from 0.64% toward the 2–3% mark where the algorithm starts working for you.</p>
+    </div>
+    <div class="strategy-card">
+      <div class="icon">📅</div>
+      <h4>Monthly Content Calendar</h4>
+      <p>A full content schedule planned around UK property market cycles, Harpenden events, and the moments your audience is most active online.</p>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+
+<!-- ROADMAP -->
+<div class="container">
+<div class="section">
+  <div class="section-label">90-Day Plan</div>
+  <div class="section-title">How the First 90 Days Look</div>
+
+  <div class="roadmap">
+    <div class="roadmap-phase">
+      <div class="roadmap-left">
+        <div class="roadmap-num">1</div>
+        <div class="roadmap-line"></div>
+      </div>
+      <div class="roadmap-content">
+        <div class="phase-tag">Days 1–14 · Foundation</div>
+        <h4>Fix the Leaks First</h4>
+        <ul>
+          <li>Add Instagram link to your website &amp; Moveli profile</li>
+          <li>Bio rewrite — clear niche, CTA, booking link</li>
+          <li>Highlight covers redesigned (branded, professional)</li>
+          <li>First Reel template built and posted</li>
+          <li>Posting schedule locked in (3–4× per week)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="roadmap-phase">
+      <div class="roadmap-left">
+        <div class="roadmap-num">2</div>
+        <div class="roadmap-line"></div>
+      </div>
+      <div class="roadmap-content">
+        <div class="phase-tag">Days 15–45 · Growth Engine</div>
+        <h4>Turn Followers Into Enquiries</h4>
+        <ul>
+          <li>Weekly Reels: Harpenden market updates + property tours</li>
+          <li>Social proof content series launched (sold stories)</li>
+          <li>Engagement push — replies, story polls, Q&amp;A</li>
+          <li>Hashtag strategy for Harpenden &amp; Hertfordshire buyers</li>
+          <li>First valuation enquiries from Instagram tracked</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="roadmap-phase">
+      <div class="roadmap-left">
+        <div class="roadmap-num">3</div>
+        <div class="roadmap-line"></div>
+      </div>
+      <div class="roadmap-content">
+        <div class="phase-tag">Days 46–90 · Scale</div>
+        <h4>Build the Brand Authority</h4>
+        <ul>
+          <li>Carole as the go-to Harpenden property voice on Instagram</li>
+          <li>Monthly market insight series (builds trust + SEO)</li>
+          <li>Collaboration outreach (local businesses, developers)</li>
+          <li>Performance review — what's working, double down</li>
+          <li>Month 4 strategy handed over or renewed</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- 90-DAY TARGETS -->
+<div style="background:white;">
+<div class="container">
+<div class="section">
+  <div class="section-label">Expected Results</div>
+  <div class="section-title">What 90 Days Looks Like in Numbers</div>
+  <div class="section-body">Conservative targets based on comparable UK property accounts we've worked with. Results depend on consistency and market activity.</div>
+
+  <div class="results-grid">
+    <div class="result-card">
+      <div class="label">Engagement Rate</div>
+      <div class="from">0.64%</div>
+      <div class="to">1.8–2.5%</div>
+    </div>
+    <div class="result-card">
+      <div class="label">Monthly Reel Reach</div>
+      <div class="from">~400</div>
+      <div class="to">5,000–15,000</div>
+    </div>
+    <div class="result-card">
+      <div class="label">Profile Visits / Month</div>
+      <div class="from">~120</div>
+      <div class="to">800–2,000</div>
+    </div>
+    <div class="result-card">
+      <div class="label">Enquiries from IG</div>
+      <div class="from">~0</div>
+      <div class="to">3–8 / month</div>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+
+<!-- INVESTMENT -->
+<div class="container">
+<div class="section">
+  <div class="section-label">Investment</div>
+  <div class="section-title">Choose the Plan That Fits</div>
+  <div class="section-body">All plans include the full 90-day strategy, monthly content calendar, and direct WhatsApp access. No lock-in after 90 days.</div>
+
+  <div class="pricing-grid">
+    <!-- STARTER -->
+    <div class="price-card">
+      <div class="tier">Starter</div>
+      <div class="price"><span class="curr">£</span>349</div>
+      <div class="period">90 days</div>
+      <ul>
+        <li>Profile &amp; bio optimisation</li>
+        <li>8 Reels (scripts + captions)</li>
+        <li>Hashtag strategy</li>
+        <li>Booking link setup</li>
+        <li>Monthly content calendar</li>
+        <li>Bi-weekly check-in</li>
+      </ul>
+      <a href="https://www.paypal.com/ncp/payment/5WY2RQS6GNPJC" class="pay-btn outline" target="_blank">Pay £349</a>
+    </div>
+
+    <!-- GROWTH (RECOMMENDED) -->
+    <div class="price-card featured">
+      <div class="rec-badge">⭐ Recommended</div>
+      <div class="tier">Growth</div>
+      <div class="price"><span class="curr">£</span>549</div>
+      <div class="period">90 days</div>
+      <ul>
+        <li>Everything in Starter</li>
+        <li>16 Reels (scripts + captions)</li>
+        <li>Social proof content series</li>
+        <li>Website × Instagram bridge</li>
+        <li>Engagement growth management</li>
+        <li>Weekly performance report</li>
+        <li>Direct WhatsApp support</li>
+      </ul>
+      <a href="https://www.paypal.com/ncp/payment/H4E468WLZ7AQA" class="pay-btn" target="_blank">Pay £549</a>
+    </div>
+
+    <!-- FULL PARTNER -->
+    <div class="price-card">
+      <div class="tier">Full Partner</div>
+      <div class="price"><span class="curr">£</span>899</div>
+      <div class="period">90 days</div>
+      <ul>
+        <li>Everything in Growth</li>
+        <li>Unlimited Reels + Stories</li>
+        <li>Full content creation</li>
+        <li>PR &amp; local press outreach</li>
+        <li>Competitor gap analysis</li>
+        <li>Monthly video strategy call</li>
+        <li>Priority turnaround 24hr</li>
+      </ul>
+      <a href="https://www.paypal.com/ncp/payment/YYPND9NDYSP7C" class="pay-btn outline" target="_blank">Pay £899</a>
+    </div>
+  </div>
+
+  <!-- TRIAL -->
+  <div class="trial-box">
+    <h4>Not ready to commit to 90 days? Start with 1 month.</h4>
+    <p>Try the Growth plan for a single month — full service, no contract. See results before you decide.</p>
+    <a href="https://www.paypal.com/ncp/payment/NF3N97BSNYD7A" target="_blank">Start 1-Month Trial — £179</a>
+  </div>
+</div>
+</div>
+
+<!-- CTA -->
+<div class="container">
+  <div class="cta-section">
+    <h2>Let's Map This Out in 20 Minutes</h2>
+    <p>Book a free call and I'll walk you through exactly what I'd do for Carole Bratt Property — specific to Harpenden, specific to your goals.</p>
+    <a href="https://nexotize-proposals.netlify.app/book" class="book-btn" target="_blank">📅 Book a Free 20-Min Call</a>
+    <div class="contact">
+      Or email us: <a href="mailto:info@nexotize.com">info@nexotize.com</a> · nexotize.com
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  <strong>Nexotize Media</strong> · Primary Nexotize Digital Pvt Ltd<br>
+  info@nexotize.com · nexotize.com · +91 92705 85180<br><br>
+  This proposal is personalised for @carolebrattproperty and prepared by Nexotize Media.
+</div>
+
+</body>
+</html>
